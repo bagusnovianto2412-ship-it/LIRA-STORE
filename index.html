@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0f0b0a;--card:#1a1412;--line:#33271f;--input:#241b17;--red:#e5383b;--gold:#ffb020;--text:#fdf3e7;--muted:#a8978a;--green:#059669;
+:root{--bg:#12070b;--card:#1f1016;--line:#3d2229;--input:#2a161d;--red:#ff3d3d;--gold:#ffc233;--text:#fff4ea;--muted:#bda5a3;--green:#15a34a;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
@@ -188,6 +188,27 @@ main{padding-bottom:110px}
 .logo img{width:100%;height:100%;object-fit:cover;display:block}
 .pic .ph{font-size:0;color:transparent;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pic.hasimg::before,.pic.hasimg::after{display:none}
+
+body{background:radial-gradient(900px 520px at 92% -8%,#ff3d6a26,transparent 60%),radial-gradient(760px 520px at -8% 30%,#ff7a1a1f,transparent 60%),radial-gradient(700px 500px at 60% 112%,#ffc23314,transparent 60%),var(--bg);background-attachment:fixed}
+header{background:rgba(18,7,11,.84);border-bottom:0}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,#e11d2e,#ff6a1a,#ffc233)}
+.logo{background:linear-gradient(135deg,#e11d2e,#ff6a1a 60%,#ffc233);box-shadow:0 8px 22px #ff3d3d66}
+.cartb,.cta,.plus,#fab,.tab.on{background:linear-gradient(135deg,#e11d2e,#f2591a)}
+.cartb:hover{background:linear-gradient(135deg,#f0283a,#ff6a1a)}
+.cta,.plus,#fab{box-shadow:0 12px 30px #ff3d3d66}
+.tab.on{box-shadow:0 8px 20px #ff3d3d55}
+.hero{border-color:#ffffff1a;background:radial-gradient(620px 340px at 100% 0,#ff3d3d70,transparent 70%),radial-gradient(520px 320px at 0 100%,#ffc23342,transparent 70%),radial-gradient(420px 300px at 45% 0,#ff2e6324,transparent 70%),linear-gradient(160deg,#2c1017,#15080c)}
+.plate{background:radial-gradient(circle at 35% 30%,#ffb02e,#ff4a2a 42%,#c1121f 72%,#5a0a14);box-shadow:0 30px 80px #ff3d3d66,inset 0 -20px 40px #0006,0 0 0 14px #ffffff0a,0 0 0 15px #ffffff1a}
+.chip{background:#ffc2331f;border-color:#ffc23366;color:#ffc233}
+.pills span{background:#ffffff12;border-color:#ffffff1a}
+.card{background:linear-gradient(180deg,#2a141c,var(--card));border-color:#ffffff14}
+.card:hover{border-color:#ff7a1a88;box-shadow:0 24px 46px #000b,0 0 0 1px #ff7a1a33}
+.pic{--g:radial-gradient(circle,#ff4a4a,#8f0f1d 72%);background:linear-gradient(145deg,#4d121a,#1c0a0e)}
+.pic.c-Baso{background:linear-gradient(145deg,#4d3406,#1c1306);--g:radial-gradient(circle,#ffd04a,#a86300 72%)}
+.pic.c-Camilan{background:linear-gradient(145deg,#4d1235,#1c0a14);--g:radial-gradient(circle,#ff5c9a,#8a1448 72%)}
+.price{color:#ffc233}
+.wa{background:#15a34a}
+.wa:hover{background:#17b653}
 </style>
 </head>
 <body>
@@ -267,6 +288,11 @@ main{padding-bottom:110px}
       <div style="display:flex;gap:8px"><button class="gold" id="np-go" style="flex:1">Tambah produk</button><button type="button" class="out" id="np-cancel" hidden>Batal edit</button></div>
     </form>
     <div style="border-top:1px solid var(--line);margin-top:16px;padding-top:14px"><span class="lbl">Nomor WhatsApp toko</span><input class="f" id="wa-n" inputmode="numeric" placeholder="94771234567 (format internasional, tanpa +)" style="margin-top:6px"></div>
+    <div style="border-top:1px solid var(--line);margin-top:16px;padding-top:14px"><span class="lbl">Teks halaman depan (tagline)</span>
+      <input class="f" id="h-chip" placeholder="Badge kecil di atas judul" style="margin-top:6px">
+      <textarea class="f" id="h-title" rows="2" placeholder="Judul besar" style="margin-top:6px"></textarea>
+      <textarea class="f" id="h-sub" rows="2" placeholder="Kalimat di bawah judul" style="margin-top:6px"></textarea>
+      <textarea class="f" id="h-pills" rows="3" placeholder="Badge kecil di bawah tombol, satu per baris" style="margin-top:6px"></textarea></div>
     <div style="margin-top:14px"><span class="lbl">Logo toko</span><input class="f" type="file" accept="image/*" id="logo-f" style="margin-top:6px"><button type="button" class="out" id="logo-x" style="margin-top:6px">Pakai logo bawaan</button></div>
     <div style="display:flex;gap:8px;margin-top:14px"><button class="gold" id="pub" style="flex:1">Simpan &amp; terbitkan</button><button class="out" id="rst" style="flex:1">Batalkan perubahan</button></div>
     <button class="out" id="out" style="width:100%;margin-top:8px">Tutup mode admin</button>
@@ -298,7 +324,7 @@ main{padding-bottom:110px}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0f0b0a;--card:#1a1412;--line:#33271f;--input:#241b17;--red:#e5383b;--gold:#ffb020;--text:#fdf3e7;--muted:#a8978a;--green:#059669;
+:root{--bg:#12070b;--card:#1f1016;--line:#3d2229;--input:#2a161d;--red:#ff3d3d;--gold:#ffc233;--text:#fff4ea;--muted:#bda5a3;--green:#15a34a;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
@@ -478,6 +504,27 @@ main{padding-bottom:110px}
 .logo img{width:100%;height:100%;object-fit:cover;display:block}
 .pic .ph{font-size:0;color:transparent;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pic.hasimg::before,.pic.hasimg::after{display:none}
+
+body{background:radial-gradient(900px 520px at 92% -8%,#ff3d6a26,transparent 60%),radial-gradient(760px 520px at -8% 30%,#ff7a1a1f,transparent 60%),radial-gradient(700px 500px at 60% 112%,#ffc23314,transparent 60%),var(--bg);background-attachment:fixed}
+header{background:rgba(18,7,11,.84);border-bottom:0}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,#e11d2e,#ff6a1a,#ffc233)}
+.logo{background:linear-gradient(135deg,#e11d2e,#ff6a1a 60%,#ffc233);box-shadow:0 8px 22px #ff3d3d66}
+.cartb,.cta,.plus,#fab,.tab.on{background:linear-gradient(135deg,#e11d2e,#f2591a)}
+.cartb:hover{background:linear-gradient(135deg,#f0283a,#ff6a1a)}
+.cta,.plus,#fab{box-shadow:0 12px 30px #ff3d3d66}
+.tab.on{box-shadow:0 8px 20px #ff3d3d55}
+.hero{border-color:#ffffff1a;background:radial-gradient(620px 340px at 100% 0,#ff3d3d70,transparent 70%),radial-gradient(520px 320px at 0 100%,#ffc23342,transparent 70%),radial-gradient(420px 300px at 45% 0,#ff2e6324,transparent 70%),linear-gradient(160deg,#2c1017,#15080c)}
+.plate{background:radial-gradient(circle at 35% 30%,#ffb02e,#ff4a2a 42%,#c1121f 72%,#5a0a14);box-shadow:0 30px 80px #ff3d3d66,inset 0 -20px 40px #0006,0 0 0 14px #ffffff0a,0 0 0 15px #ffffff1a}
+.chip{background:#ffc2331f;border-color:#ffc23366;color:#ffc233}
+.pills span{background:#ffffff12;border-color:#ffffff1a}
+.card{background:linear-gradient(180deg,#2a141c,var(--card));border-color:#ffffff14}
+.card:hover{border-color:#ff7a1a88;box-shadow:0 24px 46px #000b,0 0 0 1px #ff7a1a33}
+.pic{--g:radial-gradient(circle,#ff4a4a,#8f0f1d 72%);background:linear-gradient(145deg,#4d121a,#1c0a0e)}
+.pic.c-Baso{background:linear-gradient(145deg,#4d3406,#1c1306);--g:radial-gradient(circle,#ffd04a,#a86300 72%)}
+.pic.c-Camilan{background:linear-gradient(145deg,#4d1235,#1c0a14);--g:radial-gradient(circle,#ff5c9a,#8a1448 72%)}
+.price{color:#ffc233}
+.wa{background:#15a34a}
+.wa:hover{background:#17b653}
 <\/style>
 <\/head>
 <body>
@@ -557,6 +604,11 @@ main{padding-bottom:110px}
       <div style="display:flex;gap:8px"><button class="gold" id="np-go" style="flex:1">Tambah produk<\/button><button type="button" class="out" id="np-cancel" hidden>Batal edit<\/button><\/div>
     <\/form>
     <div style="border-top:1px solid var(--line);margin-top:16px;padding-top:14px"><span class="lbl">Nomor WhatsApp toko<\/span><input class="f" id="wa-n" inputmode="numeric" placeholder="94771234567 (format internasional, tanpa +)" style="margin-top:6px"><\/div>
+    <div style="border-top:1px solid var(--line);margin-top:16px;padding-top:14px"><span class="lbl">Teks halaman depan (tagline)<\/span>
+      <input class="f" id="h-chip" placeholder="Badge kecil di atas judul" style="margin-top:6px">
+      <textarea class="f" id="h-title" rows="2" placeholder="Judul besar" style="margin-top:6px"><\/textarea>
+      <textarea class="f" id="h-sub" rows="2" placeholder="Kalimat di bawah judul" style="margin-top:6px"><\/textarea>
+      <textarea class="f" id="h-pills" rows="3" placeholder="Badge kecil di bawah tombol, satu per baris" style="margin-top:6px"><\/textarea><\/div>
     <div style="margin-top:14px"><span class="lbl">Logo toko<\/span><input class="f" type="file" accept="image/*" id="logo-f" style="margin-top:6px"><button type="button" class="out" id="logo-x" style="margin-top:6px">Pakai logo bawaan<\/button><\/div>
     <div style="display:flex;gap:8px;margin-top:14px"><button class="gold" id="pub" style="flex:1">Simpan &amp; terbitkan<\/button><button class="out" id="rst" style="flex:1">Batalkan perubahan<\/button><\/div>
     <button class="out" id="out" style="width:100%;margin-top:8px">Tutup mode admin<\/button>
@@ -670,13 +722,18 @@ $("#send").onclick=function(){
 $("#np-c").innerHTML=CATS.map(function(c){return '<option value="'+c.k+'">'+c.k+'<\/option>'}).join("");
 function mark(){dirty=true;$("#savebar").classList.add("on")}
 var LOGO=SEED.logo||"", pimg="";
+var HERO=Object.assign({chip:"⚡ Pengiriman cepat & pre-order",title:"Sambel dan camilan pedas yang bikin kangen.",sub:"Pilih menu, isi data pesanan, lalu kirim ke WhatsApp Lira Store. Dibuat fresh dan higienis.",pills:["🌶️ Fresh & higienis","💬 Pesan via WhatsApp","💸 Mulai 2.000 LKR"]},SEED.hero||{});
+function applyHero(){var c=$(".chip");c.textContent=HERO.chip;c.style.display=HERO.chip?"":"none";$(".hero .h").textContent=HERO.title;$(".hero p").textContent=HERO.sub;var pl=$(".pills");pl.innerHTML=HERO.pills.map(function(t){return "<span>"+esc(t)+"<\/span>"}).join("");pl.style.display=HERO.pills.length?"":"none"}
+function heroFields(){$("#h-chip").value=HERO.chip;$("#h-title").value=HERO.title;$("#h-sub").value=HERO.sub;$("#h-pills").value=HERO.pills.join("\n")}
+["h-chip","h-title","h-sub","h-pills"].forEach(function(id){$("#"+id).addEventListener("change",function(){HERO.chip=$("#h-chip").value.trim();HERO.title=$("#h-title").value.trim();HERO.sub=$("#h-sub").value.trim();HERO.pills=$("#h-pills").value.split("\n").map(function(t){return t.trim()}).filter(Boolean);applyHero();mark()})});
+applyHero();
 function resetF2(){pimg="";$("#np-fx").hidden=true;$("#addF").reset();$("#np-id").value="";$("#np-go").textContent="Tambah produk";$("#np-cancel").hidden=true}
 function editP(id){var p=byId(id);if(!p)return;$("#np-id").value=p.id;pimg=p.img||"";$("#np-fx").hidden=!pimg;$("#np-t").value=p.title;$("#np-p").value=p.price;$("#np-e").value=p.emoji||"";$("#np-c").value=p.category;$("#np-s").value=p.stock;$("#np-d").value=p.desc||"";$("#np-go").textContent="Simpan produk";$("#np-cancel").hidden=false;openO("adm-m")}
 $("#np-cancel").onclick=resetF2;
 var PIN_HASH="bbdaeb145f665b67428d6c6a61dfcc6f2dc52008a6511dc2def9b4ee9e44c776", unlocked=false;
 async function sha(t){var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")}
 function showAuth(){$("#auth").style.display=unlocked?"none":"flex";$("#panel").hidden=!unlocked}
-function enterAdmin(){admin=true;$("#adm").style.display="inline";$("#wa-n").value=STORE_WA_NUMBER;render()}
+function enterAdmin(){heroFields();admin=true;$("#adm").style.display="inline";$("#wa-n").value=STORE_WA_NUMBER;render()}
 $("#adminBtn").onclick=function(){$("#pin").value="";showAuth();if(unlocked)enterAdmin();openO("adm-m")};
 $("#pinOk").onclick=async function(){var ok=false;try{ok=(await sha("lira:"+$("#pin").value))===PIN_HASH}catch(e){}if(ok){unlocked=true;enterAdmin();showAuth()}else toast("PIN salah")};
 $("#pin").addEventListener("keydown",function(e){if(e.key==="Enter")$("#pinOk").click()});
@@ -702,7 +759,7 @@ async function publishAll(){
   var art=null;
   try{art=window.claude?await claude.use("artifact"):null}catch(e){}
   var M="@@SPL"+"IT@@", raw=document.getElementById("src").textContent.split("<\\/").join("<\/"), p=raw.split(M), A=p[0], B=p[1];
-  var seed=JSON.stringify({wa:STORE_WA_NUMBER,logo:LOGO,products:products}).replace(/<\/g,"\\u003c");
+  var seed=JSON.stringify({wa:STORE_WA_NUMBER,logo:LOGO,hero:HERO,products:products}).replace(/<\/g,"\\u003c");
   var re=new RegExp('(<script type="application/json" id="seed">)[\\s\\S]*?(<'+'/script>)');
   A=A.replace(re,function(m,a,b){return a+seed+b});
   var html=A+'<script type="text/plain" id="src">'+(A+M+B).split("<\/").join("<\\/")+"<"+"/script>\n"+B;
@@ -810,13 +867,18 @@ $("#send").onclick=function(){
 $("#np-c").innerHTML=CATS.map(function(c){return '<option value="'+c.k+'">'+c.k+'</option>'}).join("");
 function mark(){dirty=true;$("#savebar").classList.add("on")}
 var LOGO=SEED.logo||"", pimg="";
+var HERO=Object.assign({chip:"⚡ Pengiriman cepat & pre-order",title:"Sambel dan camilan pedas yang bikin kangen.",sub:"Pilih menu, isi data pesanan, lalu kirim ke WhatsApp Lira Store. Dibuat fresh dan higienis.",pills:["🌶️ Fresh & higienis","💬 Pesan via WhatsApp","💸 Mulai 2.000 LKR"]},SEED.hero||{});
+function applyHero(){var c=$(".chip");c.textContent=HERO.chip;c.style.display=HERO.chip?"":"none";$(".hero .h").textContent=HERO.title;$(".hero p").textContent=HERO.sub;var pl=$(".pills");pl.innerHTML=HERO.pills.map(function(t){return "<span>"+esc(t)+"</span>"}).join("");pl.style.display=HERO.pills.length?"":"none"}
+function heroFields(){$("#h-chip").value=HERO.chip;$("#h-title").value=HERO.title;$("#h-sub").value=HERO.sub;$("#h-pills").value=HERO.pills.join("\n")}
+["h-chip","h-title","h-sub","h-pills"].forEach(function(id){$("#"+id).addEventListener("change",function(){HERO.chip=$("#h-chip").value.trim();HERO.title=$("#h-title").value.trim();HERO.sub=$("#h-sub").value.trim();HERO.pills=$("#h-pills").value.split("\n").map(function(t){return t.trim()}).filter(Boolean);applyHero();mark()})});
+applyHero();
 function resetF2(){pimg="";$("#np-fx").hidden=true;$("#addF").reset();$("#np-id").value="";$("#np-go").textContent="Tambah produk";$("#np-cancel").hidden=true}
 function editP(id){var p=byId(id);if(!p)return;$("#np-id").value=p.id;pimg=p.img||"";$("#np-fx").hidden=!pimg;$("#np-t").value=p.title;$("#np-p").value=p.price;$("#np-e").value=p.emoji||"";$("#np-c").value=p.category;$("#np-s").value=p.stock;$("#np-d").value=p.desc||"";$("#np-go").textContent="Simpan produk";$("#np-cancel").hidden=false;openO("adm-m")}
 $("#np-cancel").onclick=resetF2;
 var PIN_HASH="bbdaeb145f665b67428d6c6a61dfcc6f2dc52008a6511dc2def9b4ee9e44c776", unlocked=false;
 async function sha(t){var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")}
 function showAuth(){$("#auth").style.display=unlocked?"none":"flex";$("#panel").hidden=!unlocked}
-function enterAdmin(){admin=true;$("#adm").style.display="inline";$("#wa-n").value=STORE_WA_NUMBER;render()}
+function enterAdmin(){heroFields();admin=true;$("#adm").style.display="inline";$("#wa-n").value=STORE_WA_NUMBER;render()}
 $("#adminBtn").onclick=function(){$("#pin").value="";showAuth();if(unlocked)enterAdmin();openO("adm-m")};
 $("#pinOk").onclick=async function(){var ok=false;try{ok=(await sha("lira:"+$("#pin").value))===PIN_HASH}catch(e){}if(ok){unlocked=true;enterAdmin();showAuth()}else toast("PIN salah")};
 $("#pin").addEventListener("keydown",function(e){if(e.key==="Enter")$("#pinOk").click()});
@@ -842,7 +904,7 @@ async function publishAll(){
   var art=null;
   try{art=window.claude?await claude.use("artifact"):null}catch(e){}
   var M="@@SPL"+"IT@@", raw=document.getElementById("src").textContent.split("<\\/").join("</"), p=raw.split(M), A=p[0], B=p[1];
-  var seed=JSON.stringify({wa:STORE_WA_NUMBER,logo:LOGO,products:products}).replace(/</g,"\\u003c");
+  var seed=JSON.stringify({wa:STORE_WA_NUMBER,logo:LOGO,hero:HERO,products:products}).replace(/</g,"\\u003c");
   var re=new RegExp('(<script type="application/json" id="seed">)[\\s\\S]*?(<'+'/script>)');
   A=A.replace(re,function(m,a,b){return a+seed+b});
   var html=A+'<script type="text/plain" id="src">'+(A+M+B).split("</").join("<\\/")+"<"+"/script>\n"+B;
