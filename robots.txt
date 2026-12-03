@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lirajastip.com/sitemap.xml
